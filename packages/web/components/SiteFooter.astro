@@ -1,0 +1,62 @@
+---
+import { socials } from "./socials";
+
+interface Props {
+  id?: string;
+  name: string;
+  logo: string;
+  href: string;
+  imprint?: string;
+  privacy?: string;
+}
+
+const { id, name, logo, href, imprint = "Imprint", privacy = "Privacy policy" } = Astro.props;
+---
+
+<footer class="ls-footer" id={id}>
+  <a class="brand" href={href}>
+    <img src={logo} width="32" height="32" alt="" />
+    <strong translate="no">{name}</strong>
+  </a>
+  <div class="ls-footer__group">
+    <a href="https://www.linwood.dev/imprint" hreflang="de" target="_blank" rel="noopener">{imprint}</a>
+    <a href="https://www.linwood.dev/privacypolicy" hreflang="de" target="_blank" rel="noopener">{privacy}</a>
+  </div>
+  <div class="community">
+    <div class="ls-footer__group socials">
+      {socials.map(({ label, href, path }) => (
+        <a {href} rel="me noopener" target="_blank" aria-label={label} title={label}>
+          <svg viewBox="0 0 256 256" width="20" height="20" fill="currentColor" aria-hidden="true">
+            <path d={path} />
+          </svg>
+          <span>{label}</span>
+        </a>
+      ))}
+    </div>
+    <div class="ls-footer__meta">
+      <a href="https://www.linwood.dev/">&copy; {new Date().getFullYear()} Linwood</a>
+      <slot />
+    </div>
+  </div>
+</footer>
+
+<style>
+  /* Documentation sidebars can leave a narrow article even at desktop widths. */
+  .ls-footer { container-type: inline-size; }
+  .socials svg { flex: none; width: 1.15rem; height: 1.15rem; }
+  .brand { font-size: 1rem; }
+  .brand img { object-fit: contain; }
+  .community { display: flex; flex-wrap: wrap; flex-basis: 100%; align-items: center; gap: 0 1rem; }
+  .ls-footer__meta { flex: 1 1 auto; justify-content: flex-end; }
+  @container (max-width: 58rem) {
+    .socials, .ls-footer__meta { flex-basis: 100%; justify-content: center; }
+  }
+  @container (max-width: 35rem) {
+    .ls-footer__group { flex-basis: 100%; justify-content: center; }
+    .brand { margin-inline: auto; }
+    .socials { gap: 0.5rem; }
+    .socials a { width: 2.75rem; min-height: 2.75rem; }
+    .socials svg { width: 1.35rem; height: 1.35rem; }
+    .socials span { display: none; }
+  }
+</style>

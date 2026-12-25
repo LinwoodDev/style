@@ -71,3 +71,34 @@ From the repository root, use `pnpm build` to compile the package or
 `pnpm --filter @linwooddev/style watch` while editing SCSS.
 
 This package is released under the [MIT License](../../LICENSE).
+
+## Shared site components
+
+Use the main stylesheet, or load just these components and their color tokens
+with `@use "@linwooddev/style/scss/components";`.
+
+```html
+<ul class="ls-project-grid">
+  <li>
+    <a class="ls-project-card" href="/flow/" style="--ls-accent: #35cdef">
+      <img src="/logos/flow.svg" alt="" width="100" height="100" />
+      Flow
+    </a>
+  </li>
+</ul>
+```
+
+- Place an optional `.ls-status` inside the card or next to a heading. Give an icon-only status an accessible name.
+- Use `.ls-feature` with `.ls-feature__copy` and `.ls-feature__visual` for text and a screenshot. Add `.ls-feature--reverse` to show the image first on wide screens. Keep the text first in the DOM.
+- Use `.ls-footer` for a brand or social links alongside a wrapping `.ls-footer__group` of legal links. An optional `.ls-footer__meta` row spans the full width.
+
+### Astro footer
+
+Import `SiteFooter` from `@linwooddev/style/components/SiteFooter.astro` alongside the web stylesheet. Supply a local logo URL and the project home link. The optional default slot accepts extra links. Social icons use inline Phosphor glyphs.
+
+```astro
+<SiteFooter name="Linwood Flow" logo="/img/logo.svg" href="/de/"
+  imprint="Impressum" privacy="Datenschutzerklärung" />
+```
+
+The shared Sass defaults are `$border-radius` (0.75rem) for controls and images, `$card-radius` (1rem) for cards and `$feature-radius` (1.5rem) for feature sections.

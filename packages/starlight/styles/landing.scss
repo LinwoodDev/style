@@ -1,15 +1,4 @@
 html:has(.linwood-landing) {
-  --sl-content-width: 86rem;
-
-  .hero {
-    padding-block: clamp(2rem, 6vw, 5rem);
-  }
-
-  .hero .tagline {
-    max-width: 36rem;
-    text-wrap: pretty;
-  }
-
   .landing-principles {
     display: flex;
     flex-wrap: wrap;
@@ -45,58 +34,10 @@ html:has(.linwood-landing) {
   }
 }
 
-.landing-feature {
-  display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.4fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
-  margin-block: clamp(2.5rem, 6vw, 5rem);
-  padding: clamp(1.25rem, 3vw, 2.5rem);
-  border: 1px solid var(--sl-color-gray-5);
-  border-radius: 1.5rem;
+// Keep the landing page's original surfaces on the shared feature layout.
+.landing-feature.ls-feature {
+  border-color: var(--sl-color-gray-5);
   background: var(--sl-color-bg-nav);
-}
 
-.landing-feature.reverse {
-  grid-template-columns: minmax(0, 1.4fr) minmax(0, 0.8fr);
-}
-
-.landing-feature.reverse .landing-feature__visual {
-  order: -1;
-}
-
-.landing-feature__copy :is(h2, h3) {
-  margin-top: 0;
-  font-size: clamp(1.75rem, 2.7vw, 2.25rem);
-  line-height: 1.12;
-  text-wrap: balance;
-}
-
-.landing-feature__copy p:last-child {
-  margin-bottom: 0;
-}
-
-.landing-feature__visual {
-  min-width: 0;
-  margin: 0;
-}
-
-.landing-feature__visual img {
-  width: 100%;
-  height: auto;
-  margin: 0;
-  border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.75rem;
-  box-shadow: var(--sl-shadow-lg);
-}
-
-@media (max-width: 50rem) {
-  .landing-feature,
-  .landing-feature.reverse {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .landing-feature.reverse .landing-feature__visual {
-    order: initial;
-  }
+  .ls-feature__visual img { border-color: var(--sl-color-gray-5); }
 }

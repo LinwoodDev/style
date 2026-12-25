@@ -192,7 +192,9 @@ flat JSON string dictionaries at build time and ignores files starting with `_`.
 are needed. Sidebar helpers return Starlight's native `translations` objects;
 missing or empty labels fall back to the configured `label`.
 
-The default Linwood footer uses `imprint` and `privacy_policy`, with English
+The default Linwood footer shows the localized site title, the app logo from
+`public/img/logo.svg` (or the bundled Linwood logo) and five social links.
+It keeps Starlight’s navigation and edit links above the footer. The legal links use `imprint` and `privacy_policy`, with localized
 defaults supplied by the plugin. The plugin's `translations` option remains
 available for existing integrations; native site dictionaries take precedence.
 
@@ -202,3 +204,12 @@ The plugin registers its route middleware automatically and supplies the
 `Sidebar`, `MarkdownContent`, and `Footer` components. Override a component in
 Starlight's `components` configuration when the site needs a custom version.
 Wrap the shared component in that override to retain its behavior.
+
+## Shared website styles
+
+Install the web and Starlight packages from the same Linwood Style revision.
+The theme imports the web component stylesheet without the global element
+styles. Project cards, status icons, feature panels and the footer follow
+the active Starlight theme. Set `--sl-color-accent` in your site's custom
+stylesheet to retain the project's brand color. `LandingFeature` keeps
+the same slots, image props and `reverse` option.

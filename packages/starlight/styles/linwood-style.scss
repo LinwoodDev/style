@@ -1,4 +1,5 @@
 @use '@linwooddev/style/scss/mixins.scss' as lw;
+@use '@linwooddev/style/scss/components';
 
 .inline-icon {
   display: inline !important;
@@ -22,6 +23,10 @@ br {
   --sl-font-system: "Inter Variable", sans-serif;
   --ls-primary: var(--sl-color-accent);
   --ls-primary-text: #fff;
+  --ls-link: var(--sl-color-text-accent);
+  --ls-shadow: var(--sl-shadow-lg);
+  --ls-background-text-light: var(--sl-color-white);
+  --ls-primary-light: var(--sl-color-accent-high);
   --sl-color-black: var(--ls-background);
   --sl-color-text: var(--ls-background-text);
   --sl-color-gray-1: color-mix(in srgb, var(--ls-background-text) 94%, var(--ls-background));
@@ -34,12 +39,15 @@ br {
   --sl-color-accent-low: color-mix(in srgb, var(--sl-color-accent) 18%, var(--ls-background));
   --sl-color-accent-high: color-mix(in srgb, var(--sl-color-accent) 38%, var(--ls-background-text));
 }
+@supports (color: contrast-color(white)) {
+  :root { --ls-primary-text: contrast-color(var(--ls-primary)); }
+}
 :root[data-theme="light"] {
   --ls-elevation: rgba(0, 0, 0, 0.1);
   --ls-background-text: #000;
   --ls-background: #fff;
 }
-header {
+.page > header.header {
   backdrop-filter: lw.$elevation-filter;
   background: color-mix(in srgb, var(--ls-background) 72%, transparent);
   border-bottom: 1px solid var(--sl-color-gray-5);
@@ -63,12 +71,12 @@ a.btn {
 }
 
 .sl-markdown-content {
-  a:not(:where(.not-content *, .sl-link-card *, .sl-link-button)) {
+  a:not(:where(.not-content *, .sl-link-card *, .sl-link-button, .ls-project-card)) {
     @include lw.link-base;
     color: var(--sl-color-text-accent);
   }
 
-  a:hover:not(:where(.not-content *, .sl-link-card *, .sl-link-button)) {
+  a:hover:not(:where(.not-content *, .sl-link-card *, .sl-link-button, .ls-project-card)) {
     color: var(--sl-color-white);
   }
 
@@ -95,8 +103,40 @@ a.btn {
   }
 }
 
-.actions {
-  gap: 0.5rem;
+// Splash pages share the same hero, including translations without a Landing wrapper.
+html[data-has-hero]:not([data-has-sidebar]) {
+  --sl-content-width: 86rem;
+
+  .hero {
+    padding-block: clamp(2rem, 6vw, 5rem);
+  }
+
+  .hero .tagline {
+    max-width: 36rem;
+    text-wrap: pretty;
+  }
+
+  .hero .actions {
+    gap: 0.5rem;
+
+    @media (max-width: 30rem) {
+      flex-direction: column;
+      width: min(100%, 21rem);
+      margin-inline: auto;
+    }
+
+    .sl-link-button {
+      padding-inline: 0.75rem;
+      overflow-wrap: anywhere;
+      svg { flex-shrink: 0; }
+    }
+
+    // Starlight defaults every action to primary when the variant is omitted.
+    .primary ~ .primary:not(:hover) {
+      color: var(--ls-background-text);
+      background: var(--ls-elevation);
+    }
+  }
 }
 
 input {
@@ -154,7 +194,7 @@ option {
 
 .social-icons {
   display: flex;
-  gap: 1.5rem;
+  gap: 0.5rem;
 }
 
 a {
@@ -166,7 +206,7 @@ a {
     text-decoration: none;
     color: var(--ls-primary);
   }
-  &:not(:where(.pagination-links *, .sl-link-button, .sl-link-card *, .tab *)):hover {
+  &:not(:where(.pagination-links *, .sl-link-button, .sl-link-card *, .tab *, .ls-project-card, .ls-footer *)):hover {
     text-decoration: underline;
   }
 }
@@ -177,12 +217,13 @@ a {
   inline-size: lw.$control-min-size;
   block-size: lw.$control-min-size;
   flex-shrink: 0;
+  margin: 0;
   padding: 0.5rem;
   border-radius: 50%;
 }
 
 .sl-link-card, .card {
-  border-radius: 1rem;
+  border-radius: lw.$card-radius;
 }
 
 .sl-link-card {
@@ -256,43 +297,23 @@ site-search .pagefind-ui__search-input {
   }
 }
 
-/* The site footer shares the article's spacing and stays compact on phones. */
-.real-footer {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem 1.5rem;
-  margin: 3rem auto 0;
-  padding-block: 1.25rem;
-  border-top: 1px solid var(--sl-color-gray-5);
+.sl-markdown-content .ls-project-grid {
+  margin-block: 1.25rem;
+  padding: 0;
+  list-style: none;
+  > li, .ls-project-card > * { margin-block-start: 0; }
+}
 
-  img { display: block; }
+.sl-markdown-content :is(h1, h2, h3), h1#_top {
+  text-wrap: balance;
+  letter-spacing: -0.025em;
+  line-height: 1.2;
+}
 
-  .row,
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    justify-content: center;
-    gap: 0.75rem 1.5rem;
-  }
+.sl-markdown-content :is(p, li) {
+  line-height: 1.65;
+}
 
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--sl-color-white);
-    text-decoration: none;
-
-    &:hover { text-decoration: none; }
-  }
-
-  .btn {
-    color: var(--sl-color-gray-2);
-    font-weight: 500;
-    text-decoration: none;
-
-    &:hover { color: var(--sl-color-white); text-decoration: underline; }
-  }
+.sl-markdown-content li::marker {
+  color: var(--sl-color-text-accent);
 }

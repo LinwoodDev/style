@@ -8,6 +8,8 @@
     "build": "sass --style compressed scss/:css/"
   },
   "files": [
+    "assets/linwood.svg",
+    "components",
     "css/**/*.css",
     "css/**/*.css.map",
     "scss/**/*.scss"

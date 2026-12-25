@@ -48,6 +48,8 @@ $color-primary-light: color.mix(
   $lightness-factor
 ) !default;
 $box-shadow: 0 0 10px 0px !default;
-$border-radius: 0.5rem !default;
+$border-radius: 0.75rem !default;
+$card-radius: 1rem !default;
+$feature-radius: 2 * $border-radius !default;
 $steps: 6 !default;
 $font-family: "Inter", "Roboto", sans-serif !default;

@@ -1,10 +1,19 @@
 ---
+import logo from "@linwooddev/style/assets/linwood.svg?url";
+import SiteFooter from "@linwooddev/style/components/SiteFooter.astro";
 import Layout from "../layouts/Layout.astro";
+
+const projects = [
+  { id: "butterfly", name: "Butterfly", accent: "#ebb733" },
+  { id: "flow", name: "Flow", accent: "#35cdef" },
+  { id: "setonix", name: "Setonix", accent: "#b46b43" },
+  { id: "vulpine", name: "Vulpine", accent: "#fbac11", paused: true },
+];
 ---
 
 <Layout title="Documentation">
   <header class="navbar-lg sticky docs-nav">
-    <a class="navbar-title" href="/">Linwood Style</a>
+    <a class="navbar-title" href="/"><img src={logo} width="32" height="32" alt="" />Linwood Style</a>
     <nav class="navbar-items gap-xs" aria-label="Primary navigation">
       <a class="btn" href="#components">Components</a>
       <a class="btn" href="#forms">Forms</a>
@@ -15,36 +24,107 @@ import Layout from "../layouts/Layout.astro";
   </header>
 
   <main id="main-content" class="container-lg" tabindex="-1">
-    <section class="big-section">
-      <h1>Linwood Style</h1>
-      <p>A small, customizable SCSS framework for Linwood web projects.</p>
-
-      <h2>Install</h2>
-      <pre class="card paper"><code>pnpm add @linwooddev/style</code></pre>
-      <pre class="card paper"><code>@use "@linwooddev/style";</code></pre>
-    </section>
-
-    <hr />
-
-    <section class="big-section" aria-labelledby="typography-title">
-      <h2 id="typography-title">Typography</h2>
-      <div class="card paper">
-        <p class="h1">Heading level one</p>
-        <p class="h2">Heading level two</p>
-        <p class="h3">Heading level three</p>
-        <p>
-          Paragraph text uses the configured font and colors.{" "}
-          <a href="#customize">Links remain underlined</a> so they are not identified by color alone.
-        </p>
-        <blockquote><p>Blockquotes use a simple border and italic text.</p></blockquote>
-        <p><code>Inline code</code> uses the elevation color.</p>
+    <section class="ls-feature intro" aria-labelledby="intro-title">
+      <div class="ls-feature__copy">
+        <h1 id="intro-title">Linwood Style</h1>
+        <p>Shared SCSS components for Linwood websites and Starlight documentation.</p>
+        <a class="btn primary" href="#components">Explore components</a>
+      </div>
+      <div class="ls-feature__visual">
+        <h2>Install</h2>
+        <pre class="card paper"><code>pnpm add @linwooddev/style</code></pre>
+        <pre class="card paper"><code>@use "@linwooddev/style";</code></pre>
       </div>
     </section>
 
     <section id="components" class="big-section" aria-labelledby="components-title">
       <h2 id="components-title">Components</h2>
 
-      <h3>Buttons</h3>
+      <nav class="component-index" aria-label="Component examples">
+        <a href="#project-cards">Project cards</a>
+        <a href="#status">Status indicators</a>
+        <a href="#feature">Feature panels</a>
+        <a href="#footer">Site footer</a>
+        <a href="#buttons">Buttons</a>
+        <a href="#cards">Cards</a>
+      </nav>
+
+      <h3 id="project-cards">Project cards</h3>
+      <p>Use <code>.ls-project-grid</code> for a responsive list. Set <code>--ls-accent</code> on each <code>.ls-project-card</code> to match its logo.</p>
+      <ul class="ls-project-grid">
+        {projects.map(({name, id, accent, paused}) => (
+          <li>
+            <a class="ls-project-card" style={`--ls-accent: ${accent}`} href={`https://www.linwood.dev/${id}/`}>
+              <img src={`/logos/${id}.svg`} alt="" width="100" height="100" />
+              {name}
+              {paused && <span class="ls-status" role="img" aria-label="Paused" title="Paused">Ⅱ</span>}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <details class="example">
+        <summary>Show HTML</summary>
+        <pre><code>{`<ul class="ls-project-grid">
+  <li>
+    <a class="ls-project-card" href="/flow/" style="--ls-accent: #35cdef">
+      <img src="/logos/flow.svg" alt="" width="100" height="100" />
+      Flow
+    </a>
+  </li>
+</ul>`}</code></pre>
+      </details>
+
+      <h3 id="status">Status indicators</h3>
+      <p>Place <code>.ls-status</code> in a project card or beside its title. Give each icon an accessible name.</p>
+      <div class="row wrap gap-md">
+        <span class="row align-center gap-xs">
+          <span class="ls-status" style="--ls-accent: #fbac11" aria-hidden="true">Ⅱ</span> Paused
+        </span>
+        <span class="row align-center gap-xs">
+          <span class="ls-status" style="--ls-accent: #35cdef" aria-hidden="true">⚒</span> Work in progress
+        </span>
+      </div>
+      <details class="example">
+        <summary>Show HTML</summary>
+        <pre><code>{`<span class="ls-status" role="img" aria-label="Paused" title="Paused">Ⅱ</span>`}</code></pre>
+      </details>
+
+      <h3 id="feature">Feature panels</h3>
+      <p>The <a href="#intro-title">intro above</a> uses <code>.ls-feature</code>. Add <code>.ls-feature--reverse</code> to put the visual first on wider screens.</p>
+      <div class="ls-feature ls-feature--reverse feature-example">
+        <div class="ls-feature__copy">
+          <h4>Flow</h4>
+          <p>Manage events, groups and schedules with Flow.</p>
+          <a href="https://flow.linwood.dev/">Explore Flow</a>
+        </div>
+        <div class="ls-feature__visual">
+          <img src="/logos/flow.svg" alt="" width="128" height="128" />
+        </div>
+      </div>
+      <details class="example">
+        <summary>Show HTML</summary>
+        <pre><code>{`<section class="ls-feature ls-feature--reverse">
+  <div class="ls-feature__copy">
+    <h2>Flow</h2>
+    <p>Manage events, groups and schedules with Flow.</p>
+  </div>
+  <div class="ls-feature__visual">
+    <img src="/logos/flow.svg" alt="" width="128" height="128" />
+  </div>
+</section>`}</code></pre>
+      </details>
+
+      <h3 id="footer">Site footer</h3>
+      <p>Use the shared Astro footer for social links, legal links and copyright. Add project links in the default slot. See the <a href="#site-footer">live footer</a>.</p>
+      <details class="example">
+        <summary>Show Astro</summary>
+        <pre><code>{`---
+import SiteFooter from "@linwooddev/style/components/SiteFooter.astro";
+---
+<SiteFooter name="Linwood Style" logo="/img/logo.svg" href="/" imprint="Impressum" privacy="Datenschutzerklärung" />`}</code></pre>
+      </details>
+
+      <h3 id="buttons">Buttons</h3>
       <div class="row wrap gap-sm">
         <button type="button">Default</button>
         <button type="button" class="primary">Primary</button>
@@ -53,7 +133,7 @@ import Layout from "../layouts/Layout.astro";
         <a class="btn" href="#forms">Button link</a>
       </div>
 
-      <h3>Cards</h3>
+      <h3 id="cards">Cards</h3>
       <div class="row wrap gap-sm align-stretch">
         <a class="card primary flex-1 min-w-sm" href="#customize">
           <strong>Primary card</strong>
@@ -67,6 +147,21 @@ import Layout from "../layouts/Layout.astro";
           <strong>Filled card</strong>
           <span>Cards can also contain static content.</span>
         </article>
+      </div>
+    </section>
+
+    <section class="big-section" aria-labelledby="typography-title">
+      <h2 id="typography-title">Typography</h2>
+      <div class="card paper">
+        <p class="h1">Heading level one</p>
+        <p class="h2">Heading level two</p>
+        <p class="h3">Heading level three</p>
+        <p>
+          Paragraph text uses the configured font and colors.{" "}
+          <a href="#customize">Links remain underlined</a> so they are not identified by color alone.
+        </p>
+        <blockquote><p>Blockquotes use a simple border and italic text.</p></blockquote>
+        <p><code>Inline code</code> uses the elevation color.</p>
       </div>
     </section>
 
@@ -144,17 +239,14 @@ import Layout from "../layouts/Layout.astro";
 
   </main>
 
-  <footer class="container-lg pv-lg">
-    <div class="card paper row wrap align-center justify-between gap-sm">
-      <div class="col gap-xs">
-        <strong>Linwood Style</strong>
-        <span>A lightweight SCSS framework released under the MIT License.</span>
-      </div>
-      <nav class="row wrap gap-xs" aria-label="Footer navigation">
-        <a class="btn" href="https://github.com/LinwoodDev/style">Source</a>
-        <a class="btn" href="https://github.com/LinwoodDev/style/issues">Issues</a>
-        <a class="btn secondary" href="https://www.npmjs.com/package/@linwooddev/style">npm</a>
+  <div class="container-lg">
+    <SiteFooter id="site-footer" name="Linwood Style" logo={logo} href="/">
+      <nav class="ls-footer__group" aria-label="Package links">
+        <a href="https://github.com/LinwoodDev/style/blob/main/LICENSE">MIT License</a>
+        <a href="https://github.com/LinwoodDev/style">Source</a>
+        <a href="https://github.com/LinwoodDev/style/issues">Issues</a>
+        <a href="https://www.npmjs.com/package/@linwooddev/style">npm</a>
       </nav>
-    </div>
-  </footer>
+    </SiteFooter>
+  </div>
 </Layout>

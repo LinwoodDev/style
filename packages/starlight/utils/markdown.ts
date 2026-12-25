@@ -52,7 +52,7 @@ export const renderGithubEmojiPlugin = {
 
 /** KaTeX's stylesheet and fonts are resolved from this package, not the consuming site. */
 export function getMathStyles(math = false): string[] {
-  return math ? [createRequire(import.meta.url).resolve("katex/dist/katex.min.css")] : [];
+  return math ? [createRequire(import.meta.url).resolve("katex/dist/katex.min.css").replaceAll("\\", "/")] : [];
 }
 
 export function createMarkdownIntegration({ math = false } = {}): AstroIntegration {

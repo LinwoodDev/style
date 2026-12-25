@@ -1,4 +1,4 @@
-@use '@linwooddev/style';
+@use '@linwooddev/style' as lw;
 
 :root {
   scroll-behavior: smooth;
@@ -11,7 +11,7 @@
   left: 0.5rem;
   z-index: 1000;
   padding: 0.5rem 1rem;
-  border-radius: 0.5rem;
+  border-radius: lw.$border-radius;
   background: var(--ls-primary);
   color: var(--ls-primary-text);
   font-weight: bold;
@@ -22,10 +22,80 @@
   transform: translateY(0);
 }
 
-.docs-nav {
+.docs-nav.sticky {
+  background: color-mix(in srgb, var(--ls-background) 94%, var(--ls-background-text));
   gap: 0.5rem;
 }
 
 .docs-nav .navbar-items {
   flex-wrap: wrap;
+}
+
+.intro {
+  margin-block: 2rem 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2.4rem, 5vw, 4rem);
+    letter-spacing: -0.035em;
+    line-height: 1.1;
+  }
+  .btn { inline-size: fit-content; }
+  pre { margin-block-end: 0; }
+}
+
+@media (max-width: 56rem) {
+  .intro { grid-template-columns: minmax(0, 1fr); }
+  :root { scroll-padding-top: 1rem; }
+  .docs-nav.sticky {
+    position: static;
+    justify-content: center;
+    .navbar-title { flex-basis: 100%; justify-content: center; }
+    .navbar-items { justify-content: center; }
+    a { margin: 0; }
+  }
+}
+
+@media (max-width: 35rem) {
+  .big-section { padding-inline: 0; }
+  .docs-nav .navbar-items a { padding-inline: 0.6rem; }
+  .intro pre { font-size: 0.8rem; }
+}
+
+.component-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  margin-block: 1rem 2rem;
+  a { margin: 0; }
+}
+
+#components h3 { margin-block-start: 2rem; }
+
+.example {
+  margin-block-start: 0.75rem;
+  summary {
+    cursor: pointer;
+    padding-block: 0.6rem;
+    color: var(--ls-primary);
+    font-weight: 600;
+  }
+  pre {
+    margin: 0;
+    background: var(--ls-elevation);
+    border-radius: lw.$border-radius;
+  }
+}
+
+.feature-example {
+  margin-block: 1rem;
+  h4 { margin: 0; }
+  .ls-feature__visual img {
+    display: block;
+    margin-inline: auto;
+    max-inline-size: 9rem;
+    border: 0;
+    box-shadow: none;
+  }
 }

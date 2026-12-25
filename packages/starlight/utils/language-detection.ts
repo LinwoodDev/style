@@ -14,7 +14,7 @@ export function createLanguageDetectionIntegration(
     name: "@linwooddev/starlight-style/language-detection",
     hooks: {
       "astro:config:setup": ({ injectScript }) => {
-        const script = fileURLToPath(new URL("../scripts/language-detection.ts", import.meta.url));
+        const script = fileURLToPath(new URL("../scripts/language-detection.ts", import.meta.url)).replaceAll("\\", "/");
         injectScript("page", `import { setupLanguageDetection } from ${JSON.stringify(script)};
 setupLanguageDetection(${JSON.stringify(rootLanguage)}, ${JSON.stringify(labels)});`);
       },

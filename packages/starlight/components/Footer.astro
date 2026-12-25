@@ -1,25 +1,22 @@
 ---
 import StarlightFooter from "@astrojs/starlight/components/Footer.astro";
-import { Image } from "astro:assets";
+import SiteFooter from "@linwooddev/style/components/SiteFooter.astro";
+import fallbackLogo from "@linwooddev/style/assets/linwood.svg?url";
+
+const { siteTitle, siteTitleHref } = Astro.locals.starlightRoute;
+// Use the app logo even when the header uses a documentation-specific icon.
+const logos = import.meta.glob<string>("/public/img/logo.svg", {
+  query: "?url", import: "default", eager: true,
+});
 ---
 
 <StarlightFooter {...Astro.props}>
   <slot />
 </StarlightFooter>
-<footer class="real-footer">
-  <a class="brand" href="https://linwood.dev" target="_blank">
-    <Image
-      src="https://www.linwood.dev/logos/logo.png"
-      width="32"
-      height="32"
-      alt=""
-    />
-    <strong>Linwood</strong>
-  </a>
-  <div class="links">
-    <a target="_blank" class="btn" href="https://linwood.dev/imprint">{Astro.locals.t("imprint")}</a>
-    <a target="_blank" class="btn" href="https://linwood.dev/privacypolicy">
-      {Astro.locals.t("privacy_policy")}
-    </a>
-  </div>
-</footer>
+<SiteFooter
+  name={siteTitle}
+  href={siteTitleHref}
+  logo={logos["/public/img/logo.svg"] ?? fallbackLogo}
+  imprint={Astro.locals.t("imprint")}
+  privacy={Astro.locals.t("privacy_policy")}
+/>

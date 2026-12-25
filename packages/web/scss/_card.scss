@@ -7,7 +7,7 @@ button.card {
   flex-direction: column;
   gap: 1rem;
   padding: 16px;
-  border-radius: vars.$border-radius;
+  border-radius: vars.$card-radius;
   border-style: solid;
   border-width: 1px;
   border-color: colors.$elevation;

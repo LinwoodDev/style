@@ -13,11 +13,11 @@ interface Props {
 const { image, darkImage, alt, reverse = false } = Astro.props;
 ---
 
-<section class:list={["landing-feature", { reverse }]}>
-  <div class="landing-feature__copy">
+<section class:list={["landing-feature", "ls-feature", { reverse, "ls-feature--reverse": reverse }]}>
+  <div class="landing-feature__copy ls-feature__copy">
     <slot />
   </div>
-  <div class="landing-feature__visual">
+  <div class="landing-feature__visual ls-feature__visual">
     <Image
       class:list={{ "dark:sl-hidden": Boolean(darkImage) }}
       src={image}

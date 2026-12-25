@@ -1,3 +1,5 @@
+@use '@linwooddev/style/scss/_vars.scss' as lw;
+
 .linwood-language-suggestion {
   position: fixed;
   inset-inline-end: 1rem;
@@ -6,7 +8,7 @@
   width: min(22rem, calc(100vw - 2rem));
   padding: 1rem;
   border: 1px solid var(--sl-color-gray-5);
-  border-radius: 0.85rem;
+  border-radius: lw.$card-radius;
   background: var(--sl-color-bg-nav);
   color: var(--sl-color-text);
   box-shadow: 0 0.5rem 2rem rgb(0 0 0 / 20%);
@@ -40,7 +42,7 @@
     min-width: 0;
     padding: 0.55rem 0.75rem;
     border: 1px solid var(--sl-color-gray-4);
-    border-radius: 0.5rem;
+    border-radius: lw.$border-radius;
     background: transparent;
     color: inherit;
     font: inherit;
