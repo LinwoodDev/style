@@ -1,5 +1,11 @@
 # @linwooddev/style
 
+## 0.5.0
+
+### Minor Changes
+
+- 3636b8a: Add responsive project tiles, status indicators, reversible feature sections and site footers shared by Linwood websites and documentation.
+
 ## 0.4.3
 
 ### Patch Changes
