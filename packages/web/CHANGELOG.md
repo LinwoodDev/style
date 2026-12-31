@@ -1,5 +1,11 @@
 # @linwooddev/style
 
+## 0.6.0
+
+### Minor Changes
+
+- 5868c86: Follow the system color scheme by default and support fixed light and dark palettes through the root data-theme attribute.
+
 ## 0.5.0
 
 ### Minor Changes
