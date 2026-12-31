@@ -1,5 +1,5 @@
 @forward 'vars';
-@use 'colors';
+@forward 'colors' show light-theme;
 @use 'input';
 @use 'button';
 @use 'card';

@@ -10,7 +10,20 @@ $background-text-light: var(--ls-background-text-light);
 $elevation: var(--ls-elevation);
 $font-family: var(--ls-font-family);
 
+@mixin light-theme {
+  color-scheme: light;
+  --ls-primary: #096b30;
+  --ls-primary-text: #fff;
+  --ls-primary-text-highlight: #fff;
+  --ls-primary-light: #075727;
+  --ls-elevation: rgba(24, 40, 32, 0.08);
+  --ls-background: #f8faf9;
+  --ls-background-text: #29332e;
+  --ls-background-text-light: #121b16;
+}
+
 :root {
+  color-scheme: dark;
   --ls-primary: #{vars.$color-primary};
   --ls-primary-text: #{vars.$color-primary-text};
   --ls-primary-text-highlight: #{vars.$color-primary-text-highlight};
@@ -20,4 +33,14 @@ $font-family: var(--ls-font-family);
   --ls-background-text: #{vars.$color-background-text};
   --ls-background-text-light: #{vars.$color-background-text-light};
   --ls-font-family: #{vars.$font-family};
+}
+
+:root:where([data-theme="light"]) {
+  @include light-theme;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:where(:not([data-theme="dark"], [data-theme="light"])) {
+    @include light-theme;
+  }
 }

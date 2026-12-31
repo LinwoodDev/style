@@ -32,6 +32,15 @@ The main configuration options include colors, breakpoints, spacing, sizing,
 typography, border radius, and the `$enable-default-styling` switch. See
 [`scss/_vars.scss`](scss/_vars.scss) for the complete list and defaults.
 
+### Color schemes
+
+The default palette follows the system color scheme. Set `data-theme="light"`
+or `data-theme="dark"` on `<html>` to override it. Remove the attribute to
+resume automatic updates. No JavaScript is required for system mode.
+
+The Sass color variables configure the dark palette. Override the `--ls-*`
+properties after importing the stylesheet to customize both schemes.
+
 ### Mixins only
 
 Reusable button, input, and typography mixins are available from the mixin
